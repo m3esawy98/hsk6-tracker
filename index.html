@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>متابعة تحضير دروس الصيني – المستوى السادس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf6f0; --card:#ffffff; --ink:#2b2320; --muted:#8a7d74;
+    --red:#c8312b; --red-soft:#f6dfdc; --gold:#d9a441; --line:#ece3d8;
+    --done:#2f8f5b; --done-soft:#e2f3e9;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+  header{background:var(--red);color:#fff;padding:28px 20px 70px;text-align:center;position:relative;overflow:hidden}
+  header .han{position:absolute;font-family:'Noto Serif SC',serif;font-size:180px;opacity:.08;top:-30px;left:10px;line-height:1}
+  header h1{margin:0;font-size:26px;font-weight:800}
+  header p{margin:6px 0 0;opacity:.9}
+  main{max-width:900px;margin:-50px auto 40px;padding:0 16px}
+  .summary{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(80,40,20,.08);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+  .ring{width:120px;height:120px;flex-shrink:0;position:relative}
+  .ring svg{transform:rotate(-90deg)}
+  .ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:800;font-size:26px}
+  .ring .pct small{font-size:12px;color:var(--muted);font-weight:600}
+  .stats{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;min-width:240px}
+  .stat{background:var(--bg);border-radius:12px;padding:12px;text-align:center}
+  .stat b{display:block;font-size:28px}
+  .stat span{color:var(--muted);font-size:13px}
+  .stat.d b{color:var(--done)} .stat.r b{color:var(--red)}
+  .toolbar{display:flex;gap:8px;margin:20px 0 12px;flex-wrap:wrap;align-items:center}
+  .tab{border:1px solid var(--line);background:var(--card);padding:7px 16px;border-radius:999px;cursor:pointer;font-family:inherit;font-size:14px;color:var(--ink)}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .spacer{flex:1}
+  .btn{border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;text-decoration:underline}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+  .lesson{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.15s;position:relative;user-select:none}
+  .lesson:hover{border-color:var(--gold)}
+  .lesson .top{display:flex;align-items:center;gap:10px}
+  .num{width:38px;height:38px;border-radius:10px;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
+  .lesson .t{font-weight:600;font-size:15px}
+  .lesson .sub{font-size:12px;color:var(--muted)}
+  .check{margin-inline-start:auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;flex-shrink:0}
+  .lesson.done{border-color:var(--done);background:var(--done-soft)}
+  .lesson.done .num{background:var(--done);color:#fff}
+  .lesson.done .check{background:var(--done);border-color:var(--done)}
+  .note{margin-top:10px;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;background:#fff;resize:vertical;min-height:32px}
+  .lesson.done .note{border-color:#bfe1cc}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+  @media (max-width:520px){.stats{grid-template-columns:repeat(3,1fr)} .stat b{font-size:22px} header h1{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="han">六级</div>
+  <h1>متابعة تحضير دروس الصيني</h1>
+  <p>المستوى السادس · ٤٠ درس</p>
+</header>
+
+<main>
+  <section class="summary">
+    <div class="ring">
+      <svg width="120" height="120" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="#ece3d8" stroke-width="12"/>
+        <circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="#2f8f5b" stroke-width="12" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7" style="transition:stroke-dashoffset .4s"/>
+      </svg>
+      <div class="pct"><span id="pct">0%</span><small>تم التحضير</small></div>
+    </div>
+    <div class="stats">
+      <div class="stat d"><b id="done">0</b><span>درس جاهز</span></div>
+      <div class="stat r"><b id="left">40</b><span>درس متبقي</span></div>
+      <div class="stat"><b>40</b><span>إجمالي الدروس</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button class="tab on" data-f="all">الكل</button>
+    <button class="tab" data-f="done">الجاهز</button>
+    <button class="tab" data-f="todo">المتبقي</button>
+    <span class="spacer"></span>
+    <button class="btn" id="exportBtn">تصدير نسخة</button>
+    <button class="btn" id="importBtn">استيراد</button>
+    <button class="btn" id="resetBtn">مسح الكل</button>
+    <input type="file" id="importFile" accept=".json" hidden>
+  </div>
+
+  <div class="grid" id="grid"></div>
+</main>
+<footer>اضغط على أي درس لتعليمه كجاهز · البيانات بتتحفظ تلقائيًا على جهازك</footer>
+
+<script>
+const TOTAL = 40, KEY = 'hsk6-lessons-v1';
+const ar = n => n.toLocaleString('ar-EG');
+let state = load();
+let filter = 'all';
+
+function load(){
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.lessons) return s; } catch(e){}
+  return { lessons: Array.from({length:TOTAL}, () => ({done:false, note:'', date:null})) };
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+
+function render(){
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  state.lessons.forEach((l, i) => {
+    if (filter === 'done' && !l.done) return;
+    if (filter === 'todo' && l.done) return;
+    const el = document.createElement('div');
+    el.className = 'lesson' + (l.done ? ' done' : '');
+    el.innerHTML = `
+      <div class="top">
+        <div class="num">${ar(i+1)}</div>
+        <div><div class="t">الدرس ${ar(i+1)}</div>
+        <div class="sub">${l.done ? 'جاهز' + (l.date ? ' · ' + new Date(l.date).toLocaleDateString('ar-EG') : '') : 'لم يُحضَّر بعد'}</div></div>
+        <div class="check">${l.done ? '✓' : ''}</div>
+      </div>
+      <textarea class="note" rows="1" placeholder="ملاحظة (اختياري)">${l.note.replace(/</g,'&lt;')}</textarea>`;
+    el.addEventListener('click', e => {
+      if (e.target.classList.contains('note')) return;
+      l.done = !l.done; l.date = l.done ? Date.now() : null;
+      save(); render();
+    });
+    el.querySelector('.note').addEventListener('input', e => { l.note = e.target.value; save(); });
+    grid.appendChild(el);
+  });
+  const done = state.lessons.filter(l => l.done).length;
+  const p = Math.round(done / TOTAL * 100);
+  document.getElementById('done').textContent = ar(done);
+  document.getElementById('left').textContent = ar(TOTAL - done);
+  document.getElementById('pct').textContent = ar(p) + '٪';
+  document.getElementById('arc').style.strokeDashoffset = 326.7 * (1 - done / TOTAL);
+}
+
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('on'));
+  b.classList.add('on'); filter = b.dataset.f; render();
+});
+document.getElementById('resetBtn').onclick = () => {
+  if (confirm('متأكد إنك عايز تمسح كل التقدم؟')) { localStorage.removeItem(KEY); state = load(); render(); }
+};
+document.getElementById('exportBtn').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(state)], {type:'application/json'}));
+  a.download = 'hsk6-progress.json'; a.click();
+};
+document.getElementById('importBtn').onclick = () => document.getElementById('importFile').click();
+document.getElementById('importFile').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => { try { const s = JSON.parse(t); if (s.lessons && s.lessons.length === TOTAL) { state = s; save(); render(); } else alert('الملف غير صالح'); } catch(_) { alert('الملف غير صالح'); } });
+};
+render();
+</script>
+</body>
+</html>
