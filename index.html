@@ -2,8 +2,17 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>متابعة تحضير دروس الصيني – المستوى السادس</title>
+<meta name="theme-color" content="#c8312b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="دروس HSK6">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="/icon-192.png">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
 <style>
@@ -12,13 +21,14 @@
     --red:#c8312b; --red-soft:#f6dfdc; --gold:#d9a441; --line:#ece3d8;
     --done:#2f8f5b; --done-soft:#e2f3e9;
   }
-  *{box-sizing:border-box}
-  body{margin:0;font-family:'Cairo',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-  header{background:var(--red);color:#fff;padding:28px 20px 70px;text-align:center;position:relative;overflow:hidden}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:var(--red);-webkit-text-size-adjust:100%}
+  body{margin:0;font-family:'Cairo',-apple-system,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  header{background:var(--red);color:#fff;padding:calc(28px + env(safe-area-inset-top)) 20px 70px;text-align:center;position:relative;overflow:hidden}
   header .han{position:absolute;font-family:'Noto Serif SC',serif;font-size:180px;opacity:.08;top:-30px;left:10px;line-height:1}
   header h1{margin:0;font-size:26px;font-weight:800}
   header p{margin:6px 0 0;opacity:.9}
-  main{max-width:900px;margin:-50px auto 40px;padding:0 16px}
+  main{max-width:900px;margin:-50px auto 40px;padding:0 16px;position:relative;z-index:1}
   .summary{background:var(--card);border-radius:18px;padding:22px;box-shadow:0 6px 24px rgba(80,40,20,.08);display:flex;gap:24px;align-items:center;flex-wrap:wrap}
   .ring{width:120px;height:120px;flex-shrink:0;position:relative}
   .ring svg{transform:rotate(-90deg)}
@@ -35,8 +45,9 @@
   .spacer{flex:1}
   .btn{border:none;background:transparent;color:var(--muted);cursor:pointer;font-family:inherit;font-size:13px;text-decoration:underline}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
-  .lesson{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:.15s;position:relative;user-select:none}
-  .lesson:hover{border-color:var(--gold)}
+  .lesson{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px;cursor:pointer;transition:transform .1s,border-color .15s,background .15s;position:relative;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+  .lesson:active{transform:scale(.97)}
+  @media (hover:hover){.lesson:hover{border-color:var(--gold)}}
   .lesson .top{display:flex;align-items:center;gap:10px}
   .num{width:38px;height:38px;border-radius:10px;background:var(--red-soft);color:var(--red);display:flex;align-items:center;justify-content:center;font-weight:800;flex-shrink:0}
   .lesson .t{font-weight:600;font-size:15px}
@@ -45,10 +56,29 @@
   .lesson.done{border-color:var(--done);background:var(--done-soft)}
   .lesson.done .num{background:var(--done);color:#fff}
   .lesson.done .check{background:var(--done);border-color:var(--done)}
-  .note{margin-top:10px;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:13px;background:#fff;resize:vertical;min-height:32px}
+  .note{margin-top:10px;width:100%;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font-family:inherit;font-size:16px;background:#fff;resize:vertical;min-height:36px;-webkit-appearance:none;user-select:text;-webkit-user-select:text}
+  .tab,.btn{touch-action:manipulation;min-height:36px}
+  .install{display:none;background:#fff7e6;border:1px solid #f0d9a8;border-radius:12px;padding:10px 14px;margin-top:14px;font-size:14px;align-items:center;gap:10px}
+  .install.show{display:flex}
+  .install b{white-space:nowrap}
+  .install .x{margin-inline-start:auto;border:none;background:none;font-size:20px;color:var(--muted);cursor:pointer}
   .lesson.done .note{border-color:#bfe1cc}
-  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-  @media (max-width:520px){.stats{grid-template-columns:repeat(3,1fr)} .stat b{font-size:22px} header h1{font-size:21px}}
+  footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 20px calc(20px + env(safe-area-inset-bottom))}
+  @media (max-width:520px){
+    .summary{padding:16px;gap:14px;justify-content:center}
+    .ring{width:100px;height:100px} .ring svg{width:100px;height:100px} .ring .pct{font-size:22px}
+    .stats{grid-template-columns:repeat(3,1fr);min-width:0;width:100%} .stat{padding:10px 4px} .stat b{font-size:22px}
+    header h1{font-size:21px}
+    .grid{grid-template-columns:1fr 1fr;gap:10px}
+    .summary{flex-direction:column}
+    .lesson{padding:10px}
+    .lesson .top{gap:8px}
+    .check{position:absolute;top:8px;left:8px;width:22px;height:22px;font-size:13px}
+    .lesson .t{font-size:14px}
+    .note{margin-top:8px;min-height:34px;padding:4px 8px}
+    .num{width:34px;height:34px}
+    .lesson .sub{font-size:11px}
+  }
 </style>
 </head>
 <body>
@@ -70,9 +100,14 @@
     <div class="stats">
       <div class="stat d"><b id="done">0</b><span>درس جاهز</span></div>
       <div class="stat r"><b id="left">40</b><span>درس متبقي</span></div>
-      <div class="stat"><b>40</b><span>إجمالي الدروس</span></div>
+      <div class="stat"><b>٤٠</b><span>إجمالي الدروس</span></div>
     </div>
   </section>
+
+  <div class="install" id="install">
+    <span>📲 ثبّته على الآيفون: اضغط <b>مشاركة ⬆︎</b> ثم <b>إضافة إلى الشاشة الرئيسية</b></span>
+    <button class="x" id="installX" aria-label="إغلاق">×</button>
+  </div>
 
   <div class="toolbar">
     <button class="tab on" data-f="all">الكل</button>
@@ -151,6 +186,25 @@ document.getElementById('importFile').onchange = e => {
   f.text().then(t => { try { const s = JSON.parse(t); if (s.lessons && s.lessons.length === TOTAL) { state = s; save(); render(); } else alert('الملف غير صالح'); } catch(_) { alert('الملف غير صالح'); } });
 };
 render();
+
+// iOS: show "add to home screen" hint in Safari only (not when already installed)
+(() => {
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const standalone = window.navigator.standalone || matchMedia('(display-mode: standalone)').matches;
+  let dismissed = false; try { dismissed = localStorage.getItem('hsk6-install-x') === '1'; } catch(e){}
+  if (ios && !standalone && !dismissed) document.getElementById('install').classList.add('show');
+  document.getElementById('installX').onclick = () => {
+    document.getElementById('install').classList.remove('show');
+    try { localStorage.setItem('hsk6-install-x', '1'); } catch(e){}
+  };
+})();
+
+// Ask iOS to keep the saved progress (reduces Safari's storage eviction)
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('/sw.js').catch(() => {});
+}
 </script>
 </body>
 </html>
